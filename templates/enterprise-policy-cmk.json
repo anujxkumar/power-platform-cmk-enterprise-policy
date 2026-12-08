@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "enterprisePolicyName": {
+      "type": "string",
+      "metadata": { "description": "Name shown in the Power Platform admin center, for example EP-AppEnv-Test." }
+    },
+    "location": {
+      "type": "string",
+      "allowedValues": [
+        "unitedstates", "southafrica", "uk", "japan", "india", "france", "europe", "germany",
+        "switzerland", "canada", "brazil", "australia", "asia", "uae", "korea", "norway", "singapore", "sweden"
+      ],
+      "metadata": { "description": "Must match the Dataverse environment's region. For a United States environment use unitedstates." }
+    },
+    "keyVaultId": {
+      "type": "string",
+      "metadata": { "description": "Resource ID of the key vault: Key vaults > the vault > Overview > JSON View > Resource ID." }
+    },
+    "keyName": {
+      "type": "string",
+      "metadata": { "description": "Name of the key in that vault." }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.PowerPlatform/enterprisePolicies",
+      "apiVersion": "2020-10-30",
+      "name": "[parameters('enterprisePolicyName')]",
+      "location": "[parameters('location')]",
+      "kind": "Encryption",
+      "identity": { "type": "SystemAssigned" },
+      "properties": {
+        "lockbox": null,
+        "encryption": {
+          "state": "Enabled",
+          "keyVault": {
+            "id": "[parameters('keyVaultId')]",
+            "key": { "name": "[parameters('keyName')]" }
+          }
+        },
+        "networkInjection": null
+      }
+    }
+  ],
+  "outputs": {
+    "enterprisePolicyId": {
+      "type": "string",
+      "value": "[resourceId('Microsoft.PowerPlatform/enterprisePolicies', parameters('enterprisePolicyName'))]"
+    }
+  }
+}

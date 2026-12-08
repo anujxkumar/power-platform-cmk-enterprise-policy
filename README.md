@@ -12,6 +12,10 @@
 | [`scripts/Test-CmkKeyVault.ps1`](scripts/Test-CmkKeyVault.ps1) | Checks the vault and key against CMK requirements and shows who has crypto access |
 | [`scripts/Get-EnterprisePolicyActivity.ps1`](scripts/Get-EnterprisePolicyActivity.ps1) | Pulls the Activity Log for a policy (or the vault) over a full window, groups by correlation ID, flags failures, exports CSV/JSON |
 | [`scripts/Get-EnterprisePolicy.ps1`](scripts/Get-EnterprisePolicy.ps1) | Lists enterprise policies with their identity, key and linked environments |
+| [`scripts/Build-CmkKeysAndPolicies.ps1`](scripts/Build-CmkKeysAndPolicies.ps1) | Script used in the engagement: one key + rotation policy + enterprise policy per environment group, vault access for each policy identity, Reader on the policies for the admin group |
+| [`templates/enterprise-policy-template.json`](templates/enterprise-policy-template.json) | ARM template the script deploys (policyName, location, keyVaultId, keyName) |
+| [`templates/enterprise-policy-cmk.json`](templates/enterprise-policy-cmk.json) | Same resource as a stand-alone template for *Deploy a custom template* in the portal |
+| [`docs/cmk-checks.md`](docs/cmk-checks.md) | KQL for key wrap/unwrap by the policy identity, Resource Graph query for policies, Reader assignment, PowerShell to confirm an environment is on CMK |
 | [`templates/incident-record.md`](templates/incident-record.md) | Fill-in record for a failed or stuck CMK operation (for Microsoft support) |
 
 ---

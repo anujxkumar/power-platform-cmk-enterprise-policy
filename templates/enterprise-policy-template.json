@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "policyName": { "type": "string" },
+    "location":   { "type": "string", "defaultValue": "unitedstates" },
+    "keyVaultId": { "type": "string" },
+    "keyName":    { "type": "string" }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.PowerPlatform/enterprisePolicies",
+      "apiVersion": "2020-10-30",
+      "name": "[parameters('policyName')]",
+      "location": "[parameters('location')]",
+      "kind": "Encryption",
+      "identity": { "type": "SystemAssigned" },
+      "properties": {
+        "lockbox": null,
+        "encryption": {
+          "state": "Enabled",
+          "keyVault": { "id": "[parameters('keyVaultId')]", "key": { "name": "[parameters('keyName')]" } }
+        },
+        "networkInjection": null
+      }
+    }
+  ]
+}
