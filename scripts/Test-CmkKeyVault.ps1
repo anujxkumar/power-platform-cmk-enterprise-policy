@@ -42,9 +42,9 @@ $roles | ForEach-Object { Add "Role: $($_.RoleDefinitionName)" $true $_.DisplayN
 
 if ($PolicyName) {
     $p = Get-AzResource -ResourceType 'Microsoft.PowerPlatform/enterprisePolicies' -Name $PolicyName -ResourceGroupName $PolicyResourceGroup -ExpandProperties
-    $pid = $p.Identity.PrincipalId
-    $has = $roles | Where-Object { $_.ObjectId -eq $pid -and $_.RoleDefinitionName -eq 'Key Vault Crypto Service Encryption User' }
-    Add 'Policy identity has crypto role' ([bool]$has) $pid 'Key Vault Crypto Service Encryption User on the vault (or key)'
+    $policyPrincipal = $p.Identity.PrincipalId
+    $has = $roles | Where-Object { $_.ObjectId -eq $policyPrincipal -and $_.RoleDefinitionName -eq 'Key Vault Crypto Service Encryption User' }
+    Add 'Policy identity has crypto role' ([bool]$has) $policyPrincipal 'Key Vault Crypto Service Encryption User on the vault (or key)'
     $pk = $p.Properties.encryption.keyVault
     if ($pk) { Add 'Policy points at this vault/key' (($pk.id -eq $kv.ResourceId) -and ($pk.key.name -eq $KeyName)) "$($pk.key.name) $($pk.key.version)" }
 }
