@@ -3,6 +3,15 @@
 > **Use this when:** Dataverse environments must be encrypted with the organisation's **own key** from Azure Key Vault, or a CMK environment operation is **running for hours or has failed** and you need evidence of what happened.
 > **Platforms:** Power Platform admin center, Managed Environments, Azure Key Vault (or Managed HSM), Microsoft.PowerPlatform enterprise policies, Azure Activity Log, Az PowerShell · **Effort:** 2–4 h setup; encryption itself can take days · **Risk:** High (a lost or inaccessible key disables environments)
 
+**At a glance**
+
+```mermaid
+flowchart LR
+  KV["Azure Key Vault<br/>customer key"] --> EP["Enterprise policy<br/>managed identity"]
+  EP --> ENV["Dataverse<br/>environments"]
+  ENV --> ENC["Data encrypted<br/>with own key"]
+```
+
 ## Contents
 - [Repository files](#repository-files)
 - [1. How it works](#1-how-it-works)
