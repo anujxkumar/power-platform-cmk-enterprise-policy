@@ -3,6 +3,13 @@
 > **Use this when:** Dataverse environments must be encrypted with the organisation's **own key** from Azure Key Vault, or a CMK environment operation is **running for hours or has failed** and you need evidence of what happened.
 > **Platforms:** Power Platform admin center, Managed Environments, Azure Key Vault (or Managed HSM), Microsoft.PowerPlatform enterprise policies, Azure Activity Log, Az PowerShell · **Effort:** 2–4 h setup; encryption itself can take days · **Risk:** High (a lost or inaccessible key disables environments)
 
+> [!NOTE]
+> **In plain words:** By default Microsoft holds the key that encrypts your Power Platform data. Some organisations must hold that key themselves, in their own Azure Key Vault. This guide sets that up and explains what to check when the encryption step runs for hours or fails. If the key is lost, the data locks, so the guide also covers protecting the key.
+>
+> **Who it helps:** Regulated organisations with strict encryption rules.  
+> **What you end up with:** Environments encrypted with your own key, with evidence for every step.  
+> **Real-world size:** 2–4 hours to set up; the encryption itself can take days. High risk if the key is lost.
+
 **At a glance**
 
 ```mermaid
