@@ -245,6 +245,14 @@ Remove the environment from the policy → it returns to the Microsoft-managed k
 
 ---
 
+## Symptoms and error messages this guide helps with
+
+If you searched for one of these, you're in the right place:
+
+- **Customer-managed key (CMK) for Power Platform / Dataverse**: Enterprise policy steps.
+- **Key Vault requirements for Power Platform CMK (soft delete, purge protection)**: Prerequisites.
+- **Power Platform environment must be a Managed Environment for CMK**: Environment requirements.
+
 ## References
 **Power Platform**
 - [Manage your customer-managed encryption key](https://learn.microsoft.com/power-platform/admin/customer-managed-key)
